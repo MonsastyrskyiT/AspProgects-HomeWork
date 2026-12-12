@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WetherApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61dbbb428994a4b82a25b7bdee6c6c4c9190a03a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+543825970b957762d6bfab6075b8036037fa4c01")]
 [assembly: System.Reflection.AssemblyProductAttribute("WetherApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WetherApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

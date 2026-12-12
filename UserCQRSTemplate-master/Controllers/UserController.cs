@@ -5,6 +5,7 @@ using System.Security.Claims;
 using UserCQRSTemplate.Entity;
 using UserCQRSTemplate.Features.Users.Command.CreateUser;
 using UserCQRSTemplate.Features.Users.Command.DeleteUser;
+using UserCQRSTemplate.Features.Users.Query.GetAllUsers;
 using UserCQRSTemplate.Features.Users.Query.GetUserById;
 
 namespace UserCQRSTemplate.Controllers
@@ -19,6 +20,14 @@ namespace UserCQRSTemplate.Controllers
         public UserController(ISender sender)
         {
             _sender = sender;
+        }
+
+        [Authorize(Roles = UserRoles.Admin)]
+        [HttpGet]
+        public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+        {
+            var users = await _sender.Send(new GetAllUsersQuery(), cancellationToken);
+            return Ok(users);
         }
 
         [HttpGet("{id:guid}")]
