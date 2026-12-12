@@ -1,0 +1,33 @@
+﻿@model fproject.Models.PersonViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-info">
+        <h4>@Model.Message</h4>
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <h3>Check your age</h3>
+        <form asp-controller="Home" asp-action="Index" method="post" class="mt-4">
+            <div class="mb-3">
+                <label for="Name" class="form-label">Your name: </label>
+                <input type="text" asp-for="Name" class="form-control" placeholder="Input your name" required />
+            </div>
+            <div class="mb-3">
+                <label for="Birthday" class="form-label">Birth Year: </label>
+                <input type="text" asp-for="Birthday" class="form-control" placeholder="Input your Birth Year" />
+            </div>
+            <button type="submit" class="btn btn-primary">Check Age</button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.AgeResult))
+        {
+            <div class="mt-4 alert alert-success">
+                @Model.AgeResult
+            </div>  
+        }
+    </div>
+</div>

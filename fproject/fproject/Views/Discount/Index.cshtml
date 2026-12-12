@@ -1,0 +1,45 @@
+@model fproject.Models.DiscountViewModel
+
+@{
+    ViewData["Title"] = "Розрахунок знижки";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Розрахунок підсумкової ціни</h1>
+
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" class="form-control" type="number" min="0" step="0.01" placeholder="Наприклад, 1500" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="DiscountPercent" class="form-label"></label>
+                        <input asp-for="DiscountPercent" class="form-control" type="number" min="0" max="100" step="0.01" placeholder="Наприклад, 10" />
+                        <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Розрахувати</button>
+                </form>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-success mt-4" role="status">
+                <h2 class="h5">Підсумкова вартість: @Model.FinalPrice.ToString("0.00") грн</h2>
+                <p class="mb-0">@Model.Message</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
