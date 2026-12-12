@@ -1,0 +1,26 @@
+@host = http://localhost:5094
+
+### Реєстрація
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "firstName": "Test", "email": "user@test.com", "password": "User123!" }
+
+### Вхід (скопіюйте accessToken з відповіді)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "user@test.com", "password": "User123!" }
+
+@token = paste-token-here
+
+### Мій профіль
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Лише для Admin: для User буде 403
+POST {{host}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Pen", "description": "Blue", "price": 10, "stockQuantity": 5 }
