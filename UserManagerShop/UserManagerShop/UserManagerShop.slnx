@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="UserManagerShop.Api/UserManagerShop.Api.csproj" />
+  <Project Path="UserManagerShop.Application/UserManagerShop.Application.csproj" />
+  <Project Path="UserManagerShop.Domain/UserManagerShop.Domain.csproj" />
+  <Project Path="UserManagerShop.Infrastructure/UserManagerShop.Infrastructure.csproj" />
+</Solution>
